@@ -1,0 +1,38 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Products - E-Commerce Store{% endblock %}
+
+{% block content %}
+<h1>Our Products</h1>
+<p>Browse and add products to your cart</p>
+
+<div class="product-grid">
+    {% if products %}
+        {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        📦
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <div class="product-name">{{ product.name }}</div>
+                    <div class="product-price">KES {{ product.price }}</div>
+                    <div class="product-stock">
+                        {% if product.stock > 0 %}
+                            <span style="color: #27ae60;">In Stock ({{ product.stock }})</span>
+                        {% else %}
+                            <span style="color: #e74c3c;">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'product-detail' product.pk %}" class="btn">View Details</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No products available at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

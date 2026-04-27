@@ -1,0 +1,53 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Checkout - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <div>
+        <h1>Checkout</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="phone_number">Phone Number (M-Pesa)</label>
+                <input type="tel" id="phone_number" name="phone_number" placeholder="254712345678 or 0712345678" required>
+                <small style="color: #7f8c8d;">Enter your Kenyan phone number for M-Pesa payment</small>
+            </div>
+            <div class="form-group">
+                <label for="delivery_address">Delivery Address</label>
+                <textarea id="delivery_address" name="delivery_address" placeholder="Enter your full delivery address" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success" style="width: 100%; padding: 1rem;">Proceed to Payment</button>
+        </form>
+    </div>
+
+    <div>
+        <h2>Order Summary</h2>
+        <table style="margin-bottom: 1rem;">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>KES {{ item.get_total }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="order-summary">
+            <div class="order-summary-row order-summary-total">
+                <span>Total Amount:</span>
+                <span>KES {{ total }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
